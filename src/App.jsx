@@ -3,7 +3,6 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
-import TabBar from './components/TabBar'
 import AddedSheet from './components/AddedSheet'
 import Home from './pages/Home'
 import Product from './pages/Product'
@@ -51,7 +50,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />        </Routes>
       </main>
       <Footer />
-      <TabBar />
       <AddedSheet />
     </div>
   )

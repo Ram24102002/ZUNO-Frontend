@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProductCard from './ProductCard'
 import { CardSkeletons } from './Skeleton'
@@ -12,6 +12,19 @@ const SORTS = [
   ['rating', 'Top rated'],
 ]
 const FILTER_KEYS = ['q', 'category', 'color', 'size', 'max_price', 'sort']
+
+// Match the compact grid's lg breakpoint so the preview always has two rows.
+const compactGridBreakpoint = '(min-width: 64rem)'
+
+function subscribeToCompactGrid(onChange) {
+  const media = window.matchMedia(compactGridBreakpoint)
+  media.addEventListener('change', onChange)
+  return () => media.removeEventListener('change', onChange)
+}
+
+function getCompactPreviewSize() {
+  return window.matchMedia(compactGridBreakpoint).matches ? 8 : 4
+}
 
 const chipClass = (active) =>
   `shrink-0 rounded-full border-2 px-4 py-1.5 text-sm font-semibold transition ${
@@ -28,6 +41,10 @@ export default function Shop({ title = <>The <span className="text-brand">Collec
   const [error, setError] = useState(null)
   const [query, setQuery] = useState(params.get('q') ?? '')
   const [showFilters, setShowFilters] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const previewSize = useSyncExternalStore(subscribeToCompactGrid, getCompactPreviewSize, () => 4)
+  const visibleProducts = compact && !showAll ? products?.slice(0, previewSize) : products
+  const canLoadMore = compact && !showAll && products?.length > previewSize
 
   const filters = Object.fromEntries(FILTER_KEYS.map((k) => [k, params.get(k) ?? '']))
   const filterString = new URLSearchParams(Object.entries(filters).filter(([, v]) => v)).toString()
@@ -53,7 +70,13 @@ export default function Shop({ title = <>The <span className="text-brand">Collec
   useEffect(() => {
     let current = true
     api(`/products${filterString ? `?${filterString}` : ''}`)
-      .then((list) => { if (current) { setProducts(list); setError(null) } })
+      .then((list) => {
+        if (current) {
+          setProducts(list)
+          setError(null)
+          setShowAll(false)
+        }
+      })
       .catch(() => current && setError('Could not load products. Is the server running?'))
     return () => { current = false }
   }, [filterString])
@@ -170,8 +193,19 @@ export default function Shop({ title = <>The <span className="text-brand">Collec
       )}
       <div className={compact ? 'grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-6' : 'grid gap-8 sm:grid-cols-2 lg:grid-cols-3'}>
         {!products && !error && <CardSkeletons count={compact ? 4 : 6} />}
-        {products?.map((p) => <ProductCard key={p.id} product={p} />)}
+        {visibleProducts?.map((p) => <ProductCard key={p.id} product={p} />)}
       </div>
+      {canLoadMore && (
+        <div className="mt-8 flex justify-center">
+          <button
+            type="button"
+            className="rounded-full border-2 border-brand bg-linear-to-r from-sky-300 to-brand px-4 py-1.5 text-sm font-semibold text-ink shadow-[0_0_16px_var(--color-brand)] transition-shadow hover:shadow-[0_0_24px_var(--color-brand)]"
+            onClick={() => setShowAll(true)}
+          >
+            Load more
+          </button>
+        </div>
+      )}
     </section>
   )
 }

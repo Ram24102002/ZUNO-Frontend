@@ -99,9 +99,9 @@ function BestSellers() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 pt-20">
-      <div className="mb-6 flex items-baseline justify-between gap-4">
-        <h2 className="text-2xl font-bold uppercase">Best for sale</h2>
-        <div className="flex items-center gap-3">
+      <div className="mb-6 flex items-center justify-between gap-4">
+        <h2 className="display text-4xl">Best for <span className="text-brand">sale</span></h2>
+        <div className="flex shrink-0 items-center gap-3">
           <a href="#shop" className="text-sm text-brand underline underline-offset-2 hover:text-brand-dark">
             View all
           </a>
