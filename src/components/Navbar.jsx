@@ -62,7 +62,7 @@ const Chevron = () => (
 
 // Pages whose hero sits under a see-through navbar while scrolled to the top.
 // 'dark' heroes need white nav text; 'light' ones keep the normal colours.
-const HERO_PAGES = { '/': 'light', '/shop-men': 'dark', '/shop-women': 'dark', '/contact': 'dark' }
+const HERO_PAGES = { '/': 'dark', '/shop-men': 'dark', '/shop-women': 'dark', '/contact': 'dark' }
 
 const idle = (dark) => (dark ? 'text-white/90 hover:text-white' : 'text-ink/70 hover:text-brand')
 

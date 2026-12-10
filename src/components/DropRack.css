@@ -6,6 +6,10 @@
   text-align: center;
 }
 
+.drop-rack-hero {
+  padding-top: calc(var(--nav-h, 72px) + clamp(1.25rem, 4vh, 2.5rem));
+}
+
 .sample-header p {
   color: #eef6fc;
   font-size: .7rem;
@@ -22,16 +26,28 @@
   line-height: 1;
 }
 
+.sample-header .drop-rack-subtitle {
+  margin-top: .65rem;
+  font-size: clamp(.9rem, 2vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
 .sample-stage {
   --rack-inset: clamp(.85rem, 3vw, 2rem);
   --rack-elbow: clamp(.85rem, 2.4vw, 1.65rem);
   --rack-tube: clamp(6px, .75vw, 10px);
   --rack-steel: #657987;
+  --garment-width: clamp(8rem, 28vw, 15rem);
   position: relative;
   max-width: 76rem;
   margin: 1.5rem auto 0;
   height: clamp(14rem, 42vh, 24rem);
   touch-action: pan-y;
+}
+
+.drop-rack-hero .sample-stage {
+  min-height: calc(var(--garment-width) + 3.75rem);
 }
 
 .sample-rail {
@@ -119,7 +135,7 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: clamp(8rem, 28vw, 15rem);
+  width: var(--garment-width);
   pointer-events: none;
   transform-style: preserve-3d;
   transform-origin: 50% 0;
@@ -279,12 +295,47 @@
   letter-spacing: -.025em;
 }
 
-.sample-info p {
-  margin-top: .35rem;
-  font-size: .85rem;
+.sample-item-label { min-height: 2.7rem; }
+
+.drop-rack-hero .sample-item-label {
+  display: grid;
+  grid-template-rows: minmax(3rem, auto);
+  place-items: center;
+  padding-block: clamp(2.75rem, 7vh, 4.5rem);
 }
 
-.sample-item-label { min-height: 2.7rem; }
+.drop-rack-shop {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 1.1rem;
+  padding: .55rem .65rem .55rem 1.25rem;
+  border: 1px solid #3b5b70;
+  border-radius: 999px;
+  color: #263f51;
+  background: #fff9;
+  font-size: .78rem;
+  font-weight: 750;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  transition: background .2s ease, color .2s ease;
+}
+
+.drop-rack-shop span {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #3b5b70;
+  color: white;
+  font-size: .95rem;
+}
+
+.drop-rack-shop:hover {
+  background: #3b5b70;
+  color: white;
+}
 
 .sample-toggle {
   margin-top: 1rem;

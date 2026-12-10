@@ -2,15 +2,15 @@ import { useId, useRef, useState } from 'react'
 import './DropRack.css'
 
 const garments = [
-  { id: 'midnight', name: 'Midnight Tee', color: 'Black' },
-  { id: 'glacier', name: 'Glacier Tee', color: 'Ice Blue' },
-  { id: 'ember', name: 'Ember Tee', color: 'Bone' },
-  { id: 'forest', name: 'Forest Tee', color: 'Forest Green' },
-  { id: 'dune', name: 'Dune Tee', color: 'Sand' },
-  { id: 'violet', name: 'Violet Tee', color: 'Dusty Violet' },
+  { id: 'midnight', name: 'Midnight Tee' },
+  { id: 'glacier', name: 'Glacier Tee' },
+  { id: 'ember', name: 'Ember Tee' },
+  { id: 'forest', name: 'Forest Tee' },
+  { id: 'dune', name: 'Dune Tee' },
+  { id: 'violet', name: 'Violet Tee' },
 ]
 
-function Garment({ product, back, embedded }) {
+function Garment({ product, back }) {
   return (
     <span className="sample-garment" aria-hidden="true">
       <span className="sample-hook" />
@@ -21,7 +21,6 @@ function Garment({ product, back, embedded }) {
             className={`sample-face sample-face-${view}`}
             src={`/images/sample-rack/${product.id}-${view}.png`}
             alt=""
-            loading={embedded ? 'lazy' : undefined}
             draggable="false"
           />
         ))}
@@ -30,15 +29,15 @@ function Garment({ product, back, embedded }) {
   )
 }
 
-export default function DropRack({ embedded = false }) {
+export default function DropRack({ hero = false }) {
   const headingId = useId()
-  const Heading = embedded ? 'h2' : 'h1'
   const [index, setIndex] = useState(0)
   const [rackActive, setRackActive] = useState(false)
   const [closeup, setCloseup] = useState(false)
   const [back, setBack] = useState(false)
   const start = useRef(null)
   const product = garments[index]
+  const showDetails = rackActive || closeup
 
   function select(next) {
     setIndex((next + garments.length) % garments.length)
@@ -61,10 +60,11 @@ export default function DropRack({ embedded = false }) {
   }
 
   return (
-    <section className="drop-rack" aria-labelledby={headingId} onClick={dismissOutside}>
+    <section className={hero ? 'drop-rack drop-rack-hero' : 'drop-rack'} aria-labelledby={headingId} onClick={dismissOutside}>
       <header className="sample-header">
-        <p>{embedded ? 'ZUNO / LOOKBOOK' : 'ZUNO / CURRENT DROP'}</p>
-        <Heading id={headingId}>The Drop Rack</Heading>
+        <p>{hero ? 'ZUNO / LOOKBOOK' : 'ZUNO / CURRENT DROP'}</p>
+        <h1 id={headingId}>Wear your mindset.</h1>
+        <p className="drop-rack-subtitle">Train in it. Live in it.</p>
       </header>
       <div
         className={`sample-stage ${closeup ? 'sample-closeup' : ''}`}
@@ -113,7 +113,7 @@ export default function DropRack({ embedded = false }) {
               onClick={() => { select(position); setCloseup(true) }}
             >
               <span className="sample-item-motion">
-                <Garment product={item} back={position === index && back} embedded={embedded} />
+                <Garment product={item} back={position === index && back} />
               </span>
             </button>
           ))}
@@ -122,11 +122,12 @@ export default function DropRack({ embedded = false }) {
       </div>
       <div className="sample-info">
         <div className="sample-item-label" aria-live="polite">
-          {(rackActive || closeup) && (
-            <>
-              <h2>{product.name}</h2>
-              <p>{product.color}</p>
-            </>
+          {showDetails && <h2>{product.name}</h2>}
+          {hero && !showDetails && (
+            <a href="#shop" className="drop-rack-shop">
+              Shop drop
+              <span aria-hidden="true">↓</span>
+            </a>
           )}
         </div>
         {closeup && (

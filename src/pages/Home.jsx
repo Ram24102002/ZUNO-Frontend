@@ -13,23 +13,7 @@ import { api } from '../api'
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="under-nav relative overflow-hidden bg-gradient-to-b from-brand-light to-white">
-        <ClawMark className="pointer-events-none absolute -top-10 -left-16 h-72 w-72 opacity-15" />
-        <ClawMark className="pointer-events-none absolute -right-10 -bottom-16 h-80 w-80 opacity-20" />
-        <div className="relative mx-auto max-w-6xl px-4 py-24 text-center sm:py-36">
-          <h1 className="display text-5xl text-ink sm:text-7xl lg:text-8xl">
-            Wear your <span className="text-brand">mindset.</span>
-          </h1>
-          <p className="mt-6 text-sm text-ink/80 sm:text-base">Train in it. Live in it.</p>
-          <a
-            href="#shop"
-            className="mt-8 inline-block rounded-full bg-brand px-10 py-3 text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-brand/30 transition hover:bg-brand-dark active:scale-95"
-          >
-            Shop drop
-          </a>
-        </div>
-      </section>
+      <DropRack hero />
 
       {/* Design your own tee */}
       <Reveal>
@@ -57,8 +41,6 @@ export default function Home() {
       </Reveal>
 
       <Reveal><DropHero /></Reveal>
-
-      <DropRack embedded />
 
       <Reveal><BestSellers /></Reveal>
 

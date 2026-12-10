@@ -32,7 +32,7 @@ export default function App() {
       <ScrollToTop />
       <Navbar />
       {/* Keyed by page so the entrance animation replays on each navigation */}
-      <main key={pathname} className={`page-enter flex-1 ${HERO_PAGES.has(pathname) ? 'mt-[calc(-1*var(--nav-h,0px))]' : ''}`}>
+      <main key={pathname} className={`page-enter flex-1 ${HERO_PAGES.has(pathname) ? 'mt-[calc(-1*var(--nav-h,0px)-1px)]' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/DropRack" element={<DropRack />} />
