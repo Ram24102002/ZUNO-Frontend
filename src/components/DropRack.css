@@ -1,5 +1,5 @@
 .drop-rack {
-  background: linear-gradient(to bottom, #3b5b70, #a4bbcb 40%, #ebf3f8 100%);
+  background: linear-gradient(to bottom, #3b5b70, #a4bbcb 40%, #fff 100%);
   color: #15252e;
   min-height: calc(100svh - var(--nav-h, 72px));
   padding: clamp(2rem, 5vh, 3.5rem) 1rem 2rem;
