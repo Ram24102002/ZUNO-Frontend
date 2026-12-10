@@ -304,6 +304,20 @@
   padding-block: clamp(2.75rem, 7vh, 4.5rem);
 }
 
+@media (max-width: 599px) {
+  .drop-rack-hero {
+    padding-bottom: 1rem;
+  }
+
+  .drop-rack-hero .sample-stage {
+    height: calc(var(--garment-width) + 3.75rem);
+  }
+
+  .drop-rack-hero .sample-item-label {
+    padding-block: .75rem;
+  }
+}
+
 .drop-rack-shop {
   display: inline-flex;
   min-height: 3rem;
