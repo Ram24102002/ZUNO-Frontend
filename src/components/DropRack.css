@@ -1,5 +1,5 @@
-.sample-page {
-  background: radial-gradient(ellipse at 50% 42%, #fdfefe 5%, #eaf2f6 80%);
+.drop-rack {
+  background: linear-gradient(to bottom, #3b5b70, #a4bbcb 40%, #ebf3f8 100%);
   color: #15252e;
   min-height: calc(100svh - var(--nav-h, 72px));
   padding: clamp(2rem, 5vh, 3.5rem) 1rem 2rem;
@@ -7,13 +7,14 @@
 }
 
 .sample-header p {
-  color: #26546b;
+  color: #eef6fc;
   font-size: .7rem;
   font-weight: 700;
   letter-spacing: .2em;
 }
 
 .sample-header :is(h1, h2) {
+  color: #f7fbff;
   margin-top: .25rem;
   font-size: clamp(2.5rem, 7vw, 5.5rem);
   font-weight: 900;
@@ -317,12 +318,12 @@
 }
 
 .sample-links button { cursor: pointer; }
-.sample-page :focus-visible { outline: 2px solid #0078be; outline-offset: 4px; }
+.drop-rack :focus-visible { outline: 2px solid #0078be; outline-offset: 4px; }
 
 @media (min-width: 600px) and (max-height: 830px) {
   .sample-closeup .sample-item[aria-current="true"] .sample-item-motion { transform: translateX(-50%) scale(1.05); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sample-page * { transition: none; }
+  .drop-rack * { transition: none; }
 }

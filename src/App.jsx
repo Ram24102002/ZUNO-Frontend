@@ -17,7 +17,7 @@ import Orders from './pages/Orders'
 import Wishlist from './pages/Wishlist'
 import Search from './pages/Search'
 import ComingSoon from './pages/ComingSoon'
-import SamplePage from './pages/SamplePage'
+import DropRack from './components/DropRack'
 
 // The design studio pulls in the canvas library, so it is only loaded when visited
 const Design = lazy(() => import('./pages/Design'))
@@ -35,7 +35,7 @@ export default function App() {
       <main key={pathname} className={`page-enter flex-1 ${HERO_PAGES.has(pathname) ? 'mt-[calc(-1*var(--nav-h,0px))]' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/samplepage" element={<SamplePage />} />
+          <Route path="/DropRack" element={<DropRack />} />
           <Route path="/product/:id" element={<Product />} />
           {/* Design studio disabled for now; swap back to <Suspense fallback={loading}><Design /></Suspense> to re-enable */}
           <Route path="/design" element={<ComingSoon />} />

@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react'
-import './SamplePage.css'
+import './DropRack.css'
 
 const garments = [
   { id: 'midnight', name: 'Midnight Tee', color: 'Black' },
@@ -30,7 +30,7 @@ function Garment({ product, back, embedded }) {
   )
 }
 
-export default function SamplePage({ embedded = false }) {
+export default function DropRack({ embedded = false }) {
   const headingId = useId()
   const Heading = embedded ? 'h2' : 'h1'
   const [index, setIndex] = useState(0)
@@ -61,7 +61,7 @@ export default function SamplePage({ embedded = false }) {
   }
 
   return (
-    <section className="sample-page" aria-labelledby={headingId} onClick={dismissOutside}>
+    <section className="drop-rack" aria-labelledby={headingId} onClick={dismissOutside}>
       <header className="sample-header">
         <p>{embedded ? 'ZUNO / LOOKBOOK' : 'ZUNO / CURRENT DROP'}</p>
         <Heading id={headingId}>The Drop Rack</Heading>
