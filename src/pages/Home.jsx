@@ -4,6 +4,7 @@ import Shop from '../components/Shop'
 import { ClawMark } from '../components/Logo'
 import Lookbook from '../components/Lookbook'
 import DropHero from '../components/DropHero'
+import SamplePage from './SamplePage'
 import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { CardSkeleton } from '../components/Skeleton'
@@ -58,6 +59,8 @@ export default function Home() {
       <Reveal><DropHero /></Reveal>
 
       <Reveal><BestSellers /></Reveal>
+
+      <SamplePage embedded />
 
       <Reveal><Shop title={<>Current <span className="text-brand">Drop</span></>} compact /></Reveal>
 
