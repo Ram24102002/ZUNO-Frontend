@@ -51,9 +51,10 @@ for (let attempt = 1; attempt <= 4; attempt++) {
     const res = await fetch(`${API}/products`, { signal: AbortSignal.timeout(15000) })
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     products = await res.json()
+    if (!Array.isArray(products) || !products.length) throw new Error('Empty or invalid catalog')
     break
   } catch (err) {
-    if (attempt === 4) console.warn(`[seo] Could not load products (${err.message}); product pages left out of the sitemap.`)
+    if (attempt === 4) throw new Error('[seo] Cannot generate product pages and sitemap', { cause: err })
     else await new Promise((r) => setTimeout(r, 15000))
   }
 }

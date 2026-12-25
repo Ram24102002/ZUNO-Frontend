@@ -1,14 +1,6 @@
 import { useId, useRef, useState } from 'react'
+import { garments } from './garments'
 import './DropRack.css'
-
-const garments = [
-  { id: 'midnight', name: 'Midnight Tee' },
-  { id: 'glacier', name: 'Glacier Tee' },
-  { id: 'ember', name: 'Ember Tee' },
-  { id: 'forest', name: 'Forest Tee' },
-  { id: 'dune', name: 'Dune Tee' },
-  { id: 'violet', name: 'Violet Tee' },
-]
 
 function Garment({ product, back, onSideSettled }) {
   const [loaded, setLoaded] = useState({})

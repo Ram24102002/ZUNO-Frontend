@@ -5,6 +5,7 @@ import { ClawMark } from '../components/Logo'
 import Lookbook from '../components/Lookbook'
 import DropHero from '../components/DropHero'
 import DropRack from '../components/DropRack'
+import TeeGallery from '../components/TeeGallery'
 import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
 import { CardSkeleton } from '../components/Skeleton'
@@ -14,6 +15,7 @@ export default function Home() {
   return (
     <>
       <DropRack hero />
+      <Reveal><TeeGallery /></Reveal>
 
       {/* Design your own tee */}
       <Reveal>

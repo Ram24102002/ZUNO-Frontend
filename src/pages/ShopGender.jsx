@@ -78,6 +78,21 @@ function Tile({ label, img, to, href, tall }) {
 export default function ShopGender({ gender }) {
   const page = PAGES[gender]
 
+  if (gender === 'women') {
+    return (
+      <section className="under-nav relative grid min-h-[100svh] place-items-center overflow-hidden bg-ink px-4 text-center text-white">
+        <img src={page.hero.img} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />
+        <div className="relative py-24">
+          <p className="text-sm font-bold uppercase tracking-widest">ZUNO Women</p>
+          <h1 className="display mt-3 text-5xl leading-none sm:text-7xl lg:text-9xl">Coming Soon</h1>
+          <Link to="/" className="mt-8 inline-block bg-white px-6 py-3 text-sm font-semibold uppercase tracking-wider text-ink transition hover:bg-brand hover:text-white">
+            Back to home
+          </Link>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <>
       {/* Hero banner */}

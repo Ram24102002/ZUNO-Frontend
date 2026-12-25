@@ -15,10 +15,29 @@ const optionClass = (selected) =>
     selected ? 'border-brand bg-brand text-white' : 'border-neutral-200 hover:border-brand'
   }`
 
+// The static product page already has a summary. Keep it visible until live stock arrives.
+function ProductSummary({ id }) {
+  const schema = document.querySelector('script[type="application/ld+json"]')
+  if (!schema) return null
+  let item
+  try {
+    item = JSON.parse(schema.textContent)
+  } catch {
+    return null
+  }
+  if (item?.['@type'] !== 'Product' || !item.offers?.url?.endsWith(`/product/${id}`)) return null
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-6">
+      <h1 className="text-2xl font-bold">{item.name}</h1>
+      <p className="mt-2">{item.description}</p>
+    </div>
+  )
+}
+
 export default function Product() {
   const { id } = useParams()
   const [product, setProduct] = useState(null)
-  const [notFound, setNotFound] = useState(false)
+  const [loadError, setLoadError] = useState(null)
   const [activeImage, setActiveImage] = useState(0)
   const [color, setColor] = useState(null)
   const [size, setSize] = useState(null)
@@ -30,20 +49,35 @@ export default function Product() {
 
   useEffect(() => {
     // Also runs when a related product is opened from this page
-    setNotFound(false)
+    let active = true
+    setLoadError(null)
+    setProduct(null)
     setAdded(false)
     setHint(null)
     api(`/products/${id}`)
       .then((p) => {
+        if (!active) return
         setProduct(p)
         setActiveImage(0)
         setColor(p.colors.length === 1 ? p.colors[0] : null)
         setSize(null)
       })
-      .catch(() => setNotFound(true))
+      .catch((error) => {
+        if (active) setLoadError(error.status === 404 ? 'missing' : 'temporary')
+      })
+    return () => { active = false }
   }, [id])
 
-  if (notFound) {
+  if (loadError === 'temporary') {
+    return (
+      <div className="mx-auto max-w-6xl px-4 py-24 text-center">
+        <ProductSummary id={id} />
+        <p role="alert">We couldn't load current product details. Please try again.</p>
+        <button className="mt-4 font-semibold text-brand" onClick={() => window.location.reload()}>Try again</button>
+      </div>
+    )
+  }
+  if (loadError === 'missing') {
     return (
       <div className="mx-auto max-w-6xl px-4 py-24 text-center">
         <p className="text-ink/60">Product not found.</p>
@@ -51,7 +85,7 @@ export default function Product() {
       </div>
     )
   }
-  if (!product) return <ProductSkeleton />
+  if (!product) return <><ProductSummary id={id} /><ProductSkeleton /></>
 
   const images = product.images ?? []
   const choice = [color, size && `Size ${size}`].filter(Boolean).join(' · ')

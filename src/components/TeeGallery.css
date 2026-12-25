@@ -1,0 +1,53 @@
+.tee-views {
+  background: #f1f5f9;
+}
+
+.tee-views button[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: white;
+}
+
+/* The square images share one grid cell and give the card its height. */
+.tee-card-images {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding: 0.75rem 0 1.75rem;
+  border-radius: 1rem;
+  background: linear-gradient(#f8fafc, #eef2f6);
+}
+
+.tee-card-images img {
+  grid-area: 1 / 1;
+  width: 72%;
+  height: auto;
+  filter: drop-shadow(0 8px 6px rgb(0 0 0 / 12%));
+}
+
+.tee-card-images img[data-selected="false"] {
+  opacity: 0;
+}
+
+@media (hover: hover) {
+  .tee-card:hover img {
+    opacity: 0;
+  }
+
+  .tee-card:hover img[data-angle="back"] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tee-card-images img {
+    transition: opacity 250ms ease;
+  }
+}
+
+.tee-card figcaption {
+  margin-top: -1.25rem;
+}
+
+.tee-card figcaption span:last-child {
+  color: #075985;
+}
