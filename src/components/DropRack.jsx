@@ -10,16 +10,24 @@ const garments = [
   { id: 'violet', name: 'Violet Tee' },
 ]
 
-function Garment({ product, back }) {
+function Garment({ product, back, onSideSettled }) {
+  const [loaded, setLoaded] = useState({})
   return (
     <span className="sample-garment" aria-hidden="true">
       <span className="sample-hook" />
       <span className="sample-turn" data-back={back}>
-        {['front', 'side', 'back'].map((view) => (
+        {['side', 'front', 'back'].map((view) => (
           <img
             key={view}
             className={`sample-face sample-face-${view}`}
             src={`/images/sample-rack/${product.id}-${view}.png`}
+            fetchPriority={view === 'side' ? 'high' : 'low'}
+            style={{ visibility: loaded[view] ? 'visible' : 'hidden' }}
+            onLoad={() => {
+              setLoaded(previous => ({ ...previous, [view]: true }))
+              if (view === 'side') onSideSettled(product.id)
+            }}
+            onError={view === 'side' ? () => onSideSettled(product.id) : undefined}
             alt=""
             draggable="false"
           />
@@ -31,6 +39,12 @@ function Garment({ product, back }) {
 
 export default function DropRack({ hero = false }) {
   const headingId = useId()
+  const [settledSides, setSettledSides] = useState(() => new Set())
+  const ready = settledSides.size === garments.length
+
+  function markSideSettled(id) {
+    setSettledSides(previous => new Set(previous).add(id))
+  }
   const [index, setIndex] = useState(0)
   const [rackActive, setRackActive] = useState(false)
   const [closeup, setCloseup] = useState(false)
@@ -103,9 +117,10 @@ export default function DropRack({ hero = false }) {
               data-shift={rackActive && position !== index ? position < index ? 'left' : 'right' : undefined}
               aria-label={`Inspect ${item.name}`}
               aria-current={(rackActive || closeup) && position === index ? 'true' : undefined}
-              disabled={closeup}
+              disabled={closeup || !ready}
+              aria-busy={!ready}
               onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse' && !closeup) select(position)
+                if (event.pointerType === 'mouse' && ready && !closeup) select(position)
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(':focus-visible')) select(position)
@@ -113,7 +128,7 @@ export default function DropRack({ hero = false }) {
               onClick={() => { select(position); setCloseup(true) }}
             >
               <span className="sample-item-motion">
-                <Garment product={item} back={position === index && back} />
+                <Garment product={item} back={position === index && back} onSideSettled={markSideSettled} />
               </span>
             </button>
           ))}

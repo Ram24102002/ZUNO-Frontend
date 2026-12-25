@@ -216,6 +216,11 @@
   initial-value: 0deg;
 }
 
+.sample-clothes .sample-item[aria-busy="true"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .sample-turn {
   --sample-rotation: var(--angle);
   position: relative;
