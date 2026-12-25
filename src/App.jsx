@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useLayoutEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -27,6 +27,14 @@ const loading = <p className="py-24 text-center text-ink/50">Loading…</p>
 
 export default function App() {
   const { pathname } = useLocation()
+  useLayoutEffect(() => {
+    const loaderTimeout = window.setTimeout(() => {
+      document.documentElement.classList.remove('app-loading')
+    }, 1000)
+
+    return () => window.clearTimeout(loaderTimeout)
+  }, [])
+
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollToTop />

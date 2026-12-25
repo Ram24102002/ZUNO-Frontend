@@ -7,6 +7,13 @@
 }
 
 .drop-rack-hero {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-brand-dark) 72%, black) 20%,
+    color-mix(in srgb, var(--color-brand-dark) 70%, var(--color-ink)) 48%,
+    var(--color-brand-light) 86%,
+    white
+  );
   padding-top: calc(var(--nav-h, 72px) + clamp(1.25rem, 4vh, 2.5rem));
 }
 

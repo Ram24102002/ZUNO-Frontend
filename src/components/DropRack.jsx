@@ -62,7 +62,7 @@ export default function DropRack({ hero = false }) {
   return (
     <section className={hero ? 'drop-rack drop-rack-hero' : 'drop-rack'} aria-labelledby={headingId} onClick={dismissOutside}>
       <header className="sample-header">
-        <p>{hero ? 'ZUNO / LOOKBOOK' : 'ZUNO / CURRENT DROP'}</p>
+        {!hero && <p>ZUNO / CURRENT DROP</p>}
         <h1 id={headingId}>Wear your mindset.</h1>
         <p className="drop-rack-subtitle">Train in it. Live in it.</p>
       </header>

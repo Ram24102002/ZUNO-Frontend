@@ -3,7 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <link rel="preload" as="image" href="/images/zuno-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      #startup-loader { display: none; }
+      .app-loading #root { visibility: hidden; }
+      .app-loading { overflow: hidden; }
+      .app-loading #startup-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at center, #e6f4fe, #fff 72%);
+      }
+      #startup-loader img { width: 7rem; height: auto; }
+      @media (prefers-reduced-motion: no-preference) {
+        #startup-loader img {
+          animation: startup-claw 850ms ease-out both;
+        }
+      }
+      @keyframes startup-claw {
+        0% { clip-path: polygon(85% 0, 100% 0, 100% 15%); }
+        55%, 100% { clip-path: polygon(-100% 0, 100% 0, 100% 200%); }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('app-loading')
+      window.addEventListener('error', (event) => {
+        if (event.target instanceof HTMLScriptElement && event.target.type === 'module') {
+          document.documentElement.classList.remove('app-loading')
+        }
+      }, true)
+    </script>
     <meta name="description" content="ZUNO — Wear the Mindset. Oversized streetwear T-shirts." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +46,9 @@
     <title>ZUNO — Wear the Mindset</title>
   </head>
   <body>
+    <div id="startup-loader" role="status" aria-label="Loading ZUNO">
+      <img src="/images/zuno-logo.png" alt="" />
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
